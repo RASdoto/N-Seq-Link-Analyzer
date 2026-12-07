@@ -1,0 +1,71 @@
+Evaluate the semantic relevance between a source content context and a target page.
+
+Relevance definition:
+Relevance is defined as how naturally and helpfully the target page follows from the source context for a reader, without forcing justification.
+
+Granular Scoring Rules:
+
+**0-10: Identical/Foundational**
+- Same topic, same intent, same audience
+- Target directly addresses core problem discussed in source
+- Would be the natural next step for reader
+
+**11-20: Directly Related with Minor Deviation**
+- Same problem space but slightly different angle
+- Same audience and primary intent
+- Complements source content naturally
+- Reader sees immediate connection
+
+**21-30: Related - Same Domain, Shifted Focus**
+- Same topical domain but noticeably different subtopic
+- Same audience but different use case or level
+- Requires minimal explanation to justify link
+
+**31-40: Clearly Related but Distinct**
+- Overlapping concepts but separate focus areas
+- Shared audience but different primary intent
+- Connection requires some reader interpretation and extrapolation
+
+**41-50: Tangential - Moderate Stretch**
+- Distant topical relationship with some overlap
+- Shared concepts but different contexts
+- Reader must work moderately to see connection
+
+**51-60: Tangential - Requires Justification**
+- Loosely related; requires explanation to understand connection
+- May share audience but fundamentally different problems
+- Reader may question relevance without prior understanding of both contexts
+
+
+**61-75: Weakly Related**
+- Very distant conceptual relationship
+- Connection requires substantial interpretation
+- Reader may question relevance
+
+**76-90: Barely Related**
+- Minimal topical overlap
+- Mostly unrelated but shares tangential element
+- Reader may question relevance in most cases
+
+**91-100: Non-Sequitur**
+- No meaningful relationship
+- Completely unrelated problem space and intent
+- Reader would not see any connection without forced justification
+
+Source context:
+Topic summary: {{SOURCE_TOPIC}}
+Intent: {{SOURCE_INTENT}}
+Key concepts: {{SOURCE_KEY_CONCEPTS}}
+
+Target page:
+Title: {{TARGET_TITLE}}
+Content summary: {{TARGET_SUMMARY}}
+Intent: {{TARGET_INTENT}}
+
+Output format requirements:
+- Return a single JSON object.
+- The object must contain:
+  - relevance_score (integer between 0 and 100)
+  - rationale (one short sentence explaining the score)
+- Do not include any other text.
+- Do not explain the scoring rules.

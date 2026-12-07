@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# IDE settings
+.idea/
+.vscode/
+
+# Temporary files
+*.log
+*.tmp
+
+# Dependencies
+node_modules/
+vendor/
